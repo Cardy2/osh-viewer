@@ -8,6 +8,7 @@
 	import { OSHVisualization } from '@/lib/OSHConnectDataStructs';
 	import SweApi from 'osh-js/source/core/datasource/sweapi/SweApi.datasource.js';
 	import { randomUUID } from 'osh-js/source/core/utils/Utils.js';
+	import { useUIStore } from '@/stores/uistore';
 
 	const visualizationStore = useVisualizationStore();
 	const mapLayerType = ref('leaflet');

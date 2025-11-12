@@ -19,7 +19,7 @@ export const useUIStore = defineStore('ui', () => {
 	const mainWindowId = ref<string | null>(null);
 
 	// Currently selected datastream (null or object/ID)
-	const selectedDatastreams = ref<any[]>([]);
+	const selectedDatastream = ref<any | null>(null);
 
 	const selectedProperty = ref<SchemaFieldProperty | null>(null);
 
@@ -48,15 +48,8 @@ export const useUIStore = defineStore('ui', () => {
 	function setMainWindowId(id: string | null) {
 		mainWindowId.value = id;
 	}
-
-	function removeSelectedDatastream(dsId: string) {
-		selectedDatastreams.value = selectedDatastreams.value.filter((d) => d.id !== dsId);
-	}
-
-	function addSelectedDatastreams(ds: any) {
-		if (!selectedDatastreams.value.find((dss) => dss.id == ds.id)) {
-			selectedDatastreams.value.push(ds);
-		}
+	function setSelectedDatastream(ds: any | null) {
+		selectedDatastream.value = ds;
 	}
 
 	function setSelectedProperty(prop: SchemaFieldProperty | null) {

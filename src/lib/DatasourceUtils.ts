@@ -391,6 +391,7 @@ export function CreateMapViewProps(
  */
 export function CreateGeoPtzViewProps(
   ds: OSHDatastream,
+  selectedProperty: any,
   visOptions: any,
 ): {
   dataSource: ISweApiDataSourceProperties

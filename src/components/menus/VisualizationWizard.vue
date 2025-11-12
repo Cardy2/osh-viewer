@@ -3,7 +3,7 @@
 	import { useUIStore } from '@/stores/uistore';
 	import ChartOptions from '@/components/menus/ChartOptions.vue';
 	import { OSHVisualization } from '@/lib/OSHConnectDataStructs';
-	import { randomUUID } from 'osh-js/source/core/utils/Utils.js';
+
 	import { VisualizationComponents } from '@/lib/VisualizationHelpers';
 	import { useVisualizationStore } from '@/stores/visualizationstore';
 	import { storeToRefs } from 'pinia';
@@ -20,9 +20,10 @@
 	import IconPicker from '@/components/menus/IconPicker.vue';
 	import LOBOptions from './LOBOptions.vue';
 	import DataSourceSelector from '@/components/menus/DataSourceSelector.vue';
+	import { randomUUID } from 'osh-js/source/core/utils/Utils.js';
 
 	const uiStore = useUIStore();
-	const { selectedDatastreams } = storeToRefs(uiStore);
+	const { selectedDatastream } = storeToRefs(uiStore);
 
 	const vizStore = useVisualizationStore();
 	const step = ref(0);
@@ -38,9 +39,6 @@
 	const visualizationComponents = ref<VisualizationComponents | undefined>(undefined);
 	const visualizationSweApi = ref(null);
 
-	function handleAddDatastream(ds: any) {
-		uiStore.addSelectedDatastreams(ds);
-	}
 	const steps = [
 		{ title: 'Choose Type' },
 		{ title: 'Datasource Options' },
@@ -91,14 +89,12 @@
 	}
 
 	function createVisualization() {
-		const firstDS = selectedDatastreams.value[0];
-
 		const newViz = new OSHVisualization(
 			`visualization-${randomUUID()}`,
 			visualizationName.value,
 			selectedType.value,
 			null,
-			firstDS,
+			selectedDatastream.value,
 			selectedCS.value
 		);
 
@@ -106,7 +102,7 @@
 		switch (newViz.type) {
 			case 'chart':
 				const chartResult = CreateChartViewProps(
-					firstDS,
+					selectedDatastream.value,
 					selectedDSProperty.value,
 					vizStore.currentVisDataStreamOptions
 				);
@@ -120,7 +116,7 @@
 				debugger;
 				// Add video-specific properties if needed
 				const videoResult = CreateVideoViewProps(
-					firstDS,
+					selectedDatastream.value,
 					selectedDSProperty.value,
 					selectedVisualizationOptions.value,
 					vizStore.currentVisDataStreamOptions
@@ -133,7 +129,7 @@
 				break;
 			case 'pointmarker':
 				const pmResult = CreateMapViewProps(
-					firstDS,
+					selectedDatastream.value,
 					selectedMarkerProperty.value,
 					selectedIconProperties.value,
 					vizStore.currentVisDataStreamOptions
@@ -146,7 +142,7 @@
 				break;
 			case 'lob':
 				const lobResult = CreateLOBViewProperties(
-					firstDS, //todo pass all datastreams perhaps
+					selectedDatastream.value, //todo pass all datastreams perhaps
 					selectedLOBProperties.value,
 					selectedIconProperties.value,
 					vizStore.currentVisDataStreamOptions
@@ -193,22 +189,19 @@
 <template>
 	<v-card class="pa-4 vwizard-card" elevation="4">
 		<v-card-title class="text-h4 text-center">Visualization Wizard</v-card-title>
-		<div v-if="selectedDatastreams.length > 0">
+		<div v-if="selectedDatastream">
 			<v-alert
-				v-for="ds in selectedDatastreams"
-				:key="ds.id"
 				type="info"
-				class="mb-1"
+				class="mb-2"
 				density="compact"
 				border="start"
 				border-color="primary">
-				<strong>Datastream:</strong> {{ ds.name || ds.id || ds }}
+				<strong>Datastream:</strong>
+				{{ selectedDatastream.name || selectedDatastream.id || selectedDatastream }}
 			</v-alert>
 		</div>
 
-		<DataSourceSelector
-			title="Add another DataSource"
-			@update:addDatastream="handleAddDatastream" /><v-breadcrumbs
+		<v-breadcrumbs
 			:items="
 				steps.map((s, i) => ({
 					title: s.title,
