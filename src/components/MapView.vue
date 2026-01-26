@@ -114,7 +114,7 @@ onMounted(() => {
           parameters: {
             lat: lat,
             lon: lon,
-            alt: 120.0,
+            alt: 25.0,
           },
         };
 
