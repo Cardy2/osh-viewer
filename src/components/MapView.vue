@@ -114,7 +114,7 @@ onMounted(() => {
           parameters: {
             lat: lat,
             lon: lon,
-            alt: 25.0,
+            alt: 120.0,
           },
         };
 
@@ -127,7 +127,7 @@ onMounted(() => {
       if (selectedFlightPath) {
         const lat = event.latlng.lat;
         const lon = event.latlng.lng;
-        const alt = 100.0;
+        const alt = 25.0;
 
         flightPathTargetPM.value.push(L.marker([lat, lon], { icon: geoPtzIcon, title: "GeoPTZ" }).addTo(mapView.value.map));
 
