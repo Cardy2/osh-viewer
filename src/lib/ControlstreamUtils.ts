@@ -1,6 +1,6 @@
 import { h, ref } from 'vue';
-import ControlFilter from 'osh-js/source/core/sweapi/control/ControlFilter';
-import Control from 'osh-js/source/core/sweapi/control/Control';
+import ControlStreamFilter from 'osh-js/source/core/consysapi/controlstream/ControlStreamFilter';
+import ControlStream from 'osh-js/source/core/consysapi/controlstream/ControlStream';
 import { useControlStreamStore } from '@/stores/controlstreamstore';
 import { showToast } from '@/composables/useToast';
 
@@ -63,11 +63,11 @@ export async function fetchControlStreamSchema(controlstream: any, networkProper
 		type: controlstream.type,
 	};
 
-	const control = new Control(props, networkProperties);
+	const control = new ControlStream(props, networkProperties);
 
 	console.log('[ControlstreamUtils] Fetching schema for controlstream:', control);
 
-	let filter = new ControlFilter();
+	let filter = new ControlStreamFilter();
 	return control
 		.getSchema(filter)
 		.then((schema: any) => {
