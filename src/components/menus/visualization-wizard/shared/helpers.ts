@@ -1,9 +1,9 @@
 import { useVizWizStore } from "@/stores/vizwizstore"
 import { onBeforeUnmount, Ref } from "vue"
 //@ts-ignore
-import SweApi from 'osh-js/source/core/datasource/sweapi/SweApi.datasource.js';
+import ConSysApi from 'osh-js/source/core/datasource/consysapi/ConSysApi.datasource.js';
 import { OSHControlStream, OSHDatastream } from "@/lib/OSHConnectDataStructs";
-import { DataSourceProperties, ISweApiDataSourceProperties } from "@/lib/VisualizationHelpers";
+import { DataSourceProperties, IConSysApiDataSourceProperties } from "@/lib/VisualizationHelpers";
 
 /**
  * Aggregates datastreams from vizwizStore.dsConfig based on selected roles.
@@ -138,8 +138,8 @@ export function getUsedControlstreams(): OSHControlStream[] {
  * @param dsProps - Array of datasource properties to create SweApi object
  * @returns Generated SweApi datasource instance
  */
-export function createDatasource(dsProps: ISweApiDataSourceProperties) {
-  const dsInstance = new SweApi(dsProps.id, {
+export function createDatasource(dsProps: IConSysApiDataSourceProperties) {
+  const dsInstance = new ConSysApi(dsProps.id, {
     endpointUrl: dsProps.endpointUrl,
     resource: dsProps.resource,
     tls: dsProps.tls,
@@ -161,7 +161,7 @@ export function createDatasource(dsProps: ISweApiDataSourceProperties) {
  * 
  * @param dsInstances 
  */
-export function useVisualizationCleanup(dsInstances: Ref<SweApi[]>) {
+export function useVisualizationCleanup(dsInstances: Ref<ConSysApi[]>) {
   onBeforeUnmount(() => {
     useDisconnectDatasources(dsInstances)
   })
@@ -172,7 +172,7 @@ export function useVisualizationCleanup(dsInstances: Ref<SweApi[]>) {
  * 
  * @param dsInstances 
  */
-export function useDisconnectDatasources(dsInstances: Ref<SweApi[]>) {
+export function useDisconnectDatasources(dsInstances: Ref<ConSysApi[]>) {
   const raw = dsInstances.value;
 
   const dsList = Array.isArray(raw)

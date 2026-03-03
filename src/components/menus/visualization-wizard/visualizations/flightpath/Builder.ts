@@ -1,5 +1,5 @@
 import { OSHDatastream, OSHVisualization } from '@/lib/OSHConnectDataStructs';
-import { ISweApiDataSourceProperties, VisualizationComponents } from '@/lib/VisualizationHelpers';
+import { IConSysApiDataSourceProperties, VisualizationComponents } from '@/lib/VisualizationHelpers';
 import { useVisualizationStore } from '@/stores/visualizationstore';
 import { useVizWizStore } from '@/stores/vizwizstore';
 import { randomUUID } from 'osh-js/source/core/utils/Utils.js';
@@ -47,9 +47,9 @@ export function CreateFlightPathViewProps(datastream: OSHDatastream, controlstre
 
     const vizControlstreams: any[] = [];
 
-    // Push new ISweApiDataSourceProperties
+    // Push new IConSysApiDataSourceProperties
     console.log('Current OSH Datastream: ', datastream);
-    const currentDataSource: ISweApiDataSourceProperties = {
+    const currentDataSource: IConSysApiDataSourceProperties = {
         endpointUrl: datastream.datastream.networkProperties.endpointUrl,
         resource: `/datastreams/${datastream.id}/observations`,
         tls: datastream.datastream.networkProperties.tls,
@@ -72,7 +72,7 @@ export function CreateFlightPathViewProps(datastream: OSHDatastream, controlstre
         // Get selected properties for each role of the controlstream
         const properties = BuildRoleProperty(entry);
 
-        // Push new ISweApiDataSourceProperties
+        // Push new IConSysApiDataSourceProperties
         const currentOSHControlstream = controlstreamStore.getControlStreamsById([csId])[0];
         const currentControlstream: any = {
             endpointUrl: currentOSHControlstream.controlstream.networkProperties.endpointUrl,

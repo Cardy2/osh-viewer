@@ -5,16 +5,16 @@ import VideoDataLayer from 'osh-js/source/core/ui/layer/VideoDataLayer.js';
 import { OSHControlStream, OSHVisualization } from '@/lib/OSHConnectDataStructs';
 import MJPEGView from 'osh-js/source/core/ui/view/video/MjpegView.js';
 import VideoView from 'osh-js/source/core/ui/view/video/VideoView.js';
-import SweApi from 'osh-js/source/core/datasource/sweapi/SweApi.datasource.js';
+import ConSysApi from 'osh-js/source/core/datasource/consysapi/ConSysApi.datasource.js';
 import PTZControl from './PTZControl.vue'
 import { useControlStreamStore } from "@/stores/controlstreamstore";
 import { fetchControlStreamSchema } from "@/lib/ControlstreamUtils";
 import { createDatasource, useVisualizationCleanup } from '../../shared/helpers';
-import { ISweApiDataSourceProperties, IVideoLayerProperties, IVideoViewProperties } from '@/lib/VisualizationHelpers';
+import { IConSysApiDataSourceProperties, IVideoLayerProperties, IVideoViewProperties } from '@/lib/VisualizationHelpers';
 
 const props = defineProps<{
   visualization: OSHVisualization,
-  datasource: ISweApiDataSourceProperties[],
+  datasource: IConSysApiDataSourceProperties[],
   videoLayer: IVideoLayerProperties,
   videoView: IVideoViewProperties,
   controlstream?: OSHControlStream
@@ -25,7 +25,7 @@ const videoDivId = ref('video-' + randomUUID());
 const controlstreamStore = useControlStreamStore();
 const videoView = ref<any>(null);
 const videoLayer = ref<VideoDataLayer | null>(null);
-const dsInstances: SweApi[] = [];
+const dsInstances: ConSysApi[] = [];
 
 function createVideoView(viewConfig: any) {
   if (videoView.value) {
@@ -72,7 +72,7 @@ function initializeVideo() {
   if (!viz || viz.type !== 'video') return;
 
 
-  const dsArray: ISweApiDataSourceProperties[] = props.datasource
+  const dsArray: IConSysApiDataSourceProperties[] = props.datasource
 
 
   let getFrameData: any;

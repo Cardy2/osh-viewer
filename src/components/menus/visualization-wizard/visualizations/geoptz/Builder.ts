@@ -1,5 +1,5 @@
 import { OSHControlStream, OSHDatastream, OSHVisualization } from '@/lib/OSHConnectDataStructs';
-import { ISweApiControlStreamProperties, ISweApiDataSourceProperties, VisualizationComponents } from '@/lib/VisualizationHelpers';
+import { IConSysApiControlStreamProperties, IConSysApiDataSourceProperties, VisualizationComponents } from '@/lib/VisualizationHelpers';
 import { useVisualizationStore } from '@/stores/visualizationstore';
 import { useVizWizStore } from '@/stores/vizwizstore';
 //@ts-ignore
@@ -45,10 +45,10 @@ export function build() {
 export function CreateGeoPtzViewProps(datastream: OSHDatastream, controlstreams: { [key: string]: any }, visOptions: any) {
 	const controlstreamStore = useControlStreamStore();
 
-	const vizControlstreams: ISweApiControlStreamProperties[] = [];
+	const vizControlstreams: IConSysApiControlStreamProperties[] = [];
 
-	// Push new ISweApiDataSourceProperties
-	const currentDataSource: ISweApiDataSourceProperties = {
+	// Push new IConSysApiDataSourceProperties
+	const currentDataSource: IConSysApiDataSourceProperties = {
 		endpointUrl: datastream.datastream.networkProperties.endpointUrl,
 		resource: `/datastreams/${datastream.id}/observations`,
 		tls: datastream.datastream.networkProperties.tls,
@@ -70,9 +70,9 @@ export function CreateGeoPtzViewProps(datastream: OSHDatastream, controlstreams:
 		// Get selected properties for each role of the controlstream
 		const properties = BuildRoleProperty(entry);
 
-		// Push new ISweApiDataSourceProperties
+		// Push new IConSysApiDataSourceProperties
 		const currentOSHControlstream: OSHControlStream = controlstreamStore.getControlStreamsById([csId])[0];
-		const currentControlstream: ISweApiControlStreamProperties = {
+		const currentControlstream: IConSysApiControlStreamProperties = {
 			endpointUrl: currentOSHControlstream.controlstream.networkProperties.endpointUrl,
 			tls: currentOSHControlstream.controlstream.networkProperties.tls,
 			protocol: 'ws',

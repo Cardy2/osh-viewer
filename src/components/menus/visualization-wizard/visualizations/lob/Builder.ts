@@ -2,7 +2,7 @@ import { OSHVisualization } from '@/lib/OSHConnectDataStructs';
 import {
 	ILineOfBearingLayerProperties,
 	IMapViewProperties,
-	ISweApiDataSourceProperties,
+	IConSysApiDataSourceProperties,
 } from '@/lib/VisualizationHelpers';
 //@ts-ignore
 import { randomUUID } from 'osh-js/source/core/utils/Utils.js';
@@ -52,7 +52,7 @@ export function CreateLobViewProps(datastreams: { [key: string]: any }, visOptio
 	const datastreamStore = useDataStreamStore();
 
 	// Create datasources, layer, and view
-	const vizDatasources: ISweApiDataSourceProperties[] = [];
+	const vizDatasources: IConSysApiDataSourceProperties[] = [];
 	let lobLayer: ILineOfBearingLayerProperties = {
 		color: visOptions.lineColor,
 		weight: visOptions.weight,
@@ -77,9 +77,9 @@ export function CreateLobViewProps(datastreams: { [key: string]: any }, visOptio
 		// Get selected properties for each role of the datastream
 		const properties = BuildRoleProperty(entry);
 
-		// Push new ISweApiDataSourceProperties
+		// Push new IConSysApiDataSourceProperties
 		const currentOSHDatastream = datastreamStore.getDataStreamsById([dsId]);
-		const currentDataSource: ISweApiDataSourceProperties = {
+		const currentDataSource: IConSysApiDataSourceProperties = {
 			endpointUrl: currentOSHDatastream[0].datastream.networkProperties.endpointUrl,
 			resource: `/datastreams/${dsId}/observations`,
 			tls: currentOSHDatastream[0].datastream.networkProperties.tls,

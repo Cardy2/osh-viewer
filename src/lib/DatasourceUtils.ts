@@ -1,6 +1,6 @@
 import { useUIStore } from '@/stores/uistore';
-import DataStreamFilter from 'osh-js/source/core/sweapi/datastream/DataStreamFilter';
-import ControlFilter from 'osh-js/source/core/sweapi/control/ControlFilter';
+import DataStreamFilter from 'osh-js/source/core/consysapi/datastream/DataStreamFilter';
+import ControlStreamFilter from 'osh-js/source/core/consysapi/controlstream/ControlStreamFilter';
 import { useDataStreamStore } from '@/stores/datastreamstore'
 import {useControlStreamStore} from "@/stores/controlstreamstore";
 
@@ -121,7 +121,7 @@ export async function fetchCsSchema(controlstream: any): Promise<any> {
         checkedFormat = ['application/om+json']; // Fallback to om+json which should be available always
     }
 
-    let filter = new ControlFilter({ format: 'application/json' });
+    let filter = new ControlStreamFilter({ format: 'application/json' });
     return controlstream
         .getSchema(filter)
         .then((schemaRes: any) => {

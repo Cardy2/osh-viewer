@@ -4,7 +4,7 @@ import {AggregateDatastreams, BuildRoleProperty, getUsedDatastreams} from "../..
 //@ts-ignore
 import {randomUUID} from 'osh-js/source/core/utils/Utils.js';
 import {useDataStreamStore} from "@/stores/datastreamstore";
-import {IChartViewProperties, ICurveLayerProperties, ISweApiDataSourceProperties, VisualizationComponents} from "@/lib/VisualizationHelpers";
+import {IChartViewProperties, ICurveLayerProperties, IConSysApiDataSourceProperties, VisualizationComponents} from "@/lib/VisualizationHelpers";
 //@ts-ignore
 import {Mode} from 'osh-js/source/core/datasource/Mode';
 import {OSHVisualization} from "@/lib/OSHConnectDataStructs";
@@ -40,7 +40,7 @@ export function CreateChartViewProps(datastreams: { [key: string]: any }, visOpt
     const datastreamStore = useDataStreamStore();
 
     // Create datasources, layer, and view
-    const vizDatasources: ISweApiDataSourceProperties[] = [];
+    const vizDatasources: IConSysApiDataSourceProperties[] = [];
     let curveLayer: ICurveLayerProperties = {
         name: vizwizStore.dsConfig['y'].label + (vizwizStore.dsConfig['y'].uom ? ` (${vizwizStore.dsConfig['y'].uom})` : '') || 'Y-Axis Data',
         maxValues: 1000,
@@ -69,7 +69,7 @@ export function CreateChartViewProps(datastreams: { [key: string]: any }, visOpt
         const properties = BuildRoleProperty(entry);
 
         const currentOSHDatastream = datastreamStore.getDataStreamsById([dsId]);
-        const currentDataSource: ISweApiDataSourceProperties = {
+        const currentDataSource: IConSysApiDataSourceProperties = {
             endpointUrl: currentOSHDatastream[0].datastream.networkProperties.endpointUrl,
             resource: `/datastreams/${dsId}/observations`,
             tls: currentOSHDatastream[0].datastream.networkProperties.tls,

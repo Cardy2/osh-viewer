@@ -8,12 +8,12 @@ import { computed, onMounted, ref, watch } from 'vue';
 import { useVisualizationStore } from '../stores/visualizationstore';
 import { useUIStore } from '@/stores/uistore';
 import { OSHVisualization } from '@/lib/OSHConnectDataStructs';
-import SweApi from 'osh-js/source/core/datasource/sweapi/SweApi.datasource.js';
+import ConSysApi from 'osh-js/source/core/datasource/consysapi/ConSysApi.datasource.js';
 import { randomUUID } from 'osh-js/source/core/utils/Utils.js';
-import LoBLayer from 'osh-js/source/core/ui/layer/viewer/LoB.js';
+import LoBLayer from '@/lib/layers/LoB.js';
 import { RoleDatastream } from '@/types/types';
 import { createDatasource } from './menus/visualization-wizard/shared/helpers';
-import { ILineOfBearingLayerProperties, IPointMarkerLayerProperties, ISweApiDataSourceProperties } from '@/lib/VisualizationHelpers';
+import { ILineOfBearingLayerProperties, IPointMarkerLayerProperties, IConSysApiDataSourceProperties } from '@/lib/VisualizationHelpers';
 
 // Ion.defaultAccessToken = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiI3ZWYzYjhiMy0wMzcwLTQxMTktOGY1OS0wYzM1NzNlOTI3NDMiLCJpZCI6Mzk4MzMsImlhdCI6MTc0ODIwNDA4OX0.HBox4N50pESMU1yJs33-0cNd22sTvIv0KetnMAJMdXU'
 
@@ -22,7 +22,7 @@ const mapLayerType = ref('leaflet');
 const mapView = ref<any>(null);
 const currentVisualizations = ref<OSHVisualization[]>([]);
 const mapItemLayers = ref<Map<string, PointMarkerLayer | LoBLayer>>(new Map())
-const listDatasourceInstances = ref<SweApi[]>([]);
+const listDatasourceInstances = ref<ConSysApi[]>([]);
 
 const uiStore = useUIStore();
 const geoPtzTargetPM = ref<any>(null);
@@ -230,7 +230,7 @@ function deleteVisualizations(removedVizIds: string[]) {
 
   // Disconnect and remove datasources
   listDatasourceInstances.value = listDatasourceInstances.value.filter(
-    (dsInstance: SweApi) => {
+    (dsInstance: ConSysApi) => {
       // Find matching datasource IDs
       if (removedDsIds.includes(dsInstance.id)) {
         console.log("Disconnecting datasource:", dsInstance.id)
@@ -257,10 +257,10 @@ function createVisualizations(addedVizIds: string[]) {
   for (const viz of newOSHVisualizations) {
     if (viz.type === 'pmorientation') {
       // Array of datasources
-      const dsArray: ISweApiDataSourceProperties[] = viz.visualizationComponents.dataSource
+      const dsArray: IConSysApiDataSourceProperties[] = viz.visualizationComponents.dataSource
 
       // Array of SweApi instances for datasources
-      const dsInstances: SweApi[] = [];
+      const dsInstances: ConSysApi[] = [];
 
       // Undefined initially
       let getLocation: any;
@@ -329,10 +329,10 @@ function createVisualizations(addedVizIds: string[]) {
       currentVisualizations.value.push(viz);
 
       // Array of datasources
-      const dsArray: ISweApiDataSourceProperties[] = viz.visualizationComponents.dataSource
+      const dsArray: IConSysApiDataSourceProperties[] = viz.visualizationComponents.dataSource
 
       //  Array of SweApi instances for datasources
-      const dsInstances: SweApi[] = [];
+      const dsInstances: ConSysApi[] = [];
 
       let getOrigin: RoleDatastream | null = null;
       let getBearing: RoleDatastream | null = null;
@@ -509,7 +509,7 @@ watch(() => uiStore.flightPathWaypoints,
 //         datasource = viz.visualizationComponents.dataSource;
 //       }
 
-//       let dsInstance = new SweApi('pm-datasource-' + randomUUID(), {
+//       let dsInstance = new ConSysApi('pm-datasource-' + randomUUID(), {
 //         endpointUrl: datasource.endpointUrl,
 //         resource: datasource.resource,
 //         tls: datasource.tls,
@@ -544,7 +544,7 @@ watch(() => uiStore.flightPathWaypoints,
 //         : [viz.visualizationComponents.dataSource];
 
 //       // Array of SweApi instances for datasources
-//       const dsInstances: SweApi[] = [];
+//       const dsInstances: ConSysApi[] = [];
 
 //       // Undefined initially
 //       let getLocation: any;
@@ -552,7 +552,7 @@ watch(() => uiStore.flightPathWaypoints,
 //       let getMarkerId: any;
 
 //       for (const dsProps of dsArray) {
-//         const dsInstance = new SweApi(dsProps.id, {
+//         const dsInstance = new ConSysApi(dsProps.id, {
 //           endpointUrl: dsProps.endpointUrl,
 //           resource: dsProps.resource,
 //           tls: dsProps.tls,
@@ -638,13 +638,13 @@ watch(() => uiStore.flightPathWaypoints,
 //       : [viz.visualizationComponents.dataSource];
 
 //     //  Array of SweApi instances for datasources
-//     const dsInstances: SweApi[] = [];
+//     const dsInstances: ConSysApi[] = [];
 
 //     let getOrigin: RoleDatastream | null = null;
 //     let getBearing: RoleDatastream | null = null;
 
 //     for (const dsProps of dsArray) {
-//       const dsInstance = new SweApi(dsProps.id, {
+//       const dsInstance = new ConSysApi(dsProps.id, {
 //         endpointUrl: dsProps.endpointUrl,
 //         resource: dsProps.resource,
 //         tls: dsProps.tls,

@@ -3,7 +3,7 @@ import { ref, Ref } from 'vue';
 import { SchemaFieldProperty } from '@/lib/DatasourceUtils';
 import { OSHVisualization } from '@/lib/OSHConnectDataStructs';
 import { GeoPTZCommand } from '@/components/menus/visualization-wizard/visualizations/geoptz/GeoPTZ.vue';
-import { ISweApiControlStreamProperties } from '@/lib/VisualizationHelpers';
+import { IConSysApiControlStreamProperties } from '@/lib/VisualizationHelpers';
 import { sendCommand } from '@/lib/ControlstreamUtils';
 
 export const useUIStore = defineStore('ui', () => {
@@ -121,7 +121,7 @@ export const useUIStore = defineStore('ui', () => {
 		// Iterate thru GeoPTZ instances
 		if (selectedGeoPTZ) {
 			selectedGeoPTZ.value?.map((viz: OSHVisualization) => {
-				const controlstream: ISweApiControlStreamProperties | null = viz
+				const controlstream: IConSysApiControlStreamProperties | null = viz
 					.visualizationComponents.controlstream
 					? viz.visualizationComponents.controlstream[0]
 					: null;

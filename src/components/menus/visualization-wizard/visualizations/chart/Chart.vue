@@ -1,17 +1,17 @@
 <script setup lang="ts">
 import { onMounted, ref, toRaw } from 'vue';
 import { randomUUID } from 'osh-js/source/core/utils/Utils.js';
-import SweApi from 'osh-js/source/core/datasource/sweapi/SweApi.datasource.js';
+import ConSysApi from 'osh-js/source/core/datasource/consysapi/ConSysApi.datasource.js';
 import ChartJsView from 'osh-js/source/core/ui/view/chart/ChartJsView.js';
 import CurveLayer from 'osh-js/source/core/ui/layer/CurveLayer.js';
 import { OSHVisualization } from '@/lib/OSHConnectDataStructs';
 import { createDatasource, useVisualizationCleanup } from '../../shared/helpers';
-import { IChartViewProperties, ICurveLayerProperties, ISweApiDataSourceProperties } from '@/lib/VisualizationHelpers';
+import { IChartViewProperties, ICurveLayerProperties, IConSysApiDataSourceProperties } from '@/lib/VisualizationHelpers';
 
 
 const props = defineProps<{
   visualization: OSHVisualization,
-  datasource: ISweApiDataSourceProperties[],
+  datasource: IConSysApiDataSourceProperties[],
   curveLayer: ICurveLayerProperties,
   chartView: IChartViewProperties,
 }>();
@@ -25,14 +25,14 @@ onMounted(async () => {
 });
 
 // Array of SweApi instances for datasources
-const dsInstances: SweApi[] = [];
+const dsInstances: ConSysApi[] = [];
 
 function initializeChart() {
   const viz = props.visualization;
   if (!viz || viz.type !== 'chart') return;
 
   let getValues: any;
-  const dsArray: ISweApiDataSourceProperties[] = props.datasource
+  const dsArray: IConSysApiDataSourceProperties[] = props.datasource
 
   for (const dsProps of dsArray) {
     let rawDs = toRaw(dsProps);

@@ -1,6 +1,6 @@
 import { OSHVisualization } from '@/lib/OSHConnectDataStructs';
 import {
-    ISweApiDataSourceProperties, IVideoLayerProperties, IVideoViewProperties,
+    IConSysApiDataSourceProperties, IVideoLayerProperties, IVideoViewProperties,
     VisualizationComponents,
 } from '@/lib/VisualizationHelpers';
 import { useDataStreamStore } from '@/stores/datastreamstore';
@@ -57,7 +57,7 @@ export function CreateVideoViewProps(datastreams: { [key: string]: any }, contro
 	const datastreamStore = useDataStreamStore();
 
     // Create datasources, layer, and view
-	const vizDatasources: ISweApiDataSourceProperties[] = [];
+	const vizDatasources: IConSysApiDataSourceProperties[] = [];
 	let videoLayer: IVideoLayerProperties = {
         name: visOptions.name,
         getFrameData(rec, timestamp) {
@@ -83,7 +83,7 @@ export function CreateVideoViewProps(datastreams: { [key: string]: any }, contro
         const properties = BuildRoleProperty(entry);
 
         const currentOSHDatastream = datastreamStore.getDataStreamsById([dsId]);
-        const currentDataSource: ISweApiDataSourceProperties = {
+        const currentDataSource: IConSysApiDataSourceProperties = {
             endpointUrl: currentOSHDatastream[0].datastream.networkProperties.endpointUrl,
             resource: `/datastreams/${dsId}/observations`,
             tls: currentOSHDatastream[0].datastream.networkProperties.tls,

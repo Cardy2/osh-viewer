@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { OSHVisualization } from '@/lib/OSHConnectDataStructs';
 import { onMounted, PropType, ref } from 'vue';
-import SweApi from 'osh-js/source/core/datasource/sweapi/SweApi.datasource.js';
+import ConSysApi from 'osh-js/source/core/datasource/consysapi/ConSysApi.datasource.js';
 import { randomUUID } from 'osh-js/source/core/utils/Utils.js';
 import { DATASOURCE_DATA_TOPIC } from 'osh-js/source/core/Constants.js';
 import { createDatasource, useVisualizationCleanup } from '../../shared/helpers';
-import { ISweApiDataSourceProperties } from '@/lib/VisualizationHelpers'
+import { IConSysApiDataSourceProperties } from '@/lib/VisualizationHelpers'
 
 
 // Generate a random ID when the component is created
@@ -16,7 +16,7 @@ const receivedData = ref({});
 
 const props = defineProps<{
   visualization: OSHVisualization,
-  datasource: ISweApiDataSourceProperties
+  datasource: IConSysApiDataSourceProperties
 }>()
 
 

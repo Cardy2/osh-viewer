@@ -36,10 +36,10 @@ export interface DataViewProperties {
 }
 
 export interface VisualizationComponents {
-	dataSource: ISweApiDataSourceProperties[];
+	dataSource: IConSysApiDataSourceProperties[];
 	dataLayer: VisualizationLayerProperties | null;
 	dataView: VisualizationViewProperties | null;
-	controlstream?: ISweApiControlStreamProperties[]; // Optional controlstream for visualization
+	controlstream?: IConSysApiControlStreamProperties[]; // Optional controlstream for visualization
 }
 
 /**
@@ -50,13 +50,13 @@ export interface VisualizationCustomizationOptions {}
 
 /* DATASOURCE PROPERTIES */
 
-export interface ISweApiDataSourceProperties extends DataSourceProperties {
+export interface IConSysApiDataSourceProperties extends DataSourceProperties {
 	resource: string;
 }
 
 /* CONTROLSTREAM PROPERTIES */
 
-export interface ISweApiControlStreamProperties extends DataSourceProperties {}
+export interface IConSysApiControlStreamProperties extends DataSourceProperties {}
 
 /* CURVE LAYER */
 

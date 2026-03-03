@@ -1,6 +1,6 @@
 import { Mode } from 'osh-js/source/core/datasource/Mode';
 // import ConSysApi from 'osh-js/source/core/datasource/consysapi/ConSysApi.datasource'
-import SweApi from 'osh-js/source/core/datasource/sweapi/SweApi.datasource';
+import ConSysApi from 'osh-js/source/core/datasource/consysapi/ConSysApi.datasource';
 import { OSHDatastream } from '@/lib/OSHConnectDataStructs';
 
 /**
@@ -8,7 +8,7 @@ import { OSHDatastream } from '@/lib/OSHConnectDataStructs';
  * @returns {any} ConSysApi datasource instance
  */
 export function createRTDataSource(ds: any, isVideo: boolean) {
-  return new SweApi(ds.id, {
+  return new ConSysApi(ds.id, {
     endpointUrl: ds.endpointUrl,
     resource: `/datastreams/${ds.id}/observations`,
     tls: ds.tls,
@@ -23,7 +23,7 @@ export function createRTDataSource(ds: any, isVideo: boolean) {
 }
 
 export function createBatchDataSource(datastream: OSHDatastream, isVideo: boolean, startTime: string, endTime: string) {
-    return new SweApi(datastream.name, {
+    return new ConSysApi(datastream.name, {
         endpointUrl: datastream.datastream.networkProperties.endpointUrl,
         resource: `/datastreams/${datastream.datastream.properties.id}/observations`,
         tls: datastream.datastream.networkProperties.tls,
@@ -40,7 +40,7 @@ export function createBatchDataSource(datastream: OSHDatastream, isVideo: boolea
 }
 
 export function createReplayDataSource(datastream: OSHDatastream, isVideo: boolean, startTime: string, endTime: string) {
-    return new SweApi(datastream.name, {
+    return new ConSysApi(datastream.name, {
         endpointUrl: datastream.datastream.networkProperties.endpointUrl,
         resource: `/datastreams/${datastream.datastream.properties.id}/observations`,
         tls: datastream.datastream.networkProperties.tls,
