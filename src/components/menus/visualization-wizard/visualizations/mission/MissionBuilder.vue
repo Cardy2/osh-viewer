@@ -99,7 +99,7 @@ const hoverSpeed = ref<number>(5);
 const waypointAltitude = ref<number>(25);
 const altitudeMode = ref<number>(1);
 const autoContinue = ref<boolean>(true);
-const amslAltAboveTerrain = ref<number | null>(null);
+const amslAltAboveTerrain = ref<number>(0);
 
 const altitudeModeOptions = [
   { title: 'AMSL (Above Mean Sea Level)', value: 1 },
@@ -193,22 +193,16 @@ function sendWaypoints() {
       showToast("Cannot send empty mission", 'ERROR');
     }
 
-    const command = {
-      parameters: {
-        qGroundControlPlan: JSON.stringify(plan)
-      }
-    };
-
     const cs = missionControlStream.value;
     if (!cs) {
       showToast("No mission controlstream configured", 'ERROR');
       return;
     }
-    console.log('[MissionBuilder.vue] Sending MissionBuilder command:', command);
+    console.log('[MissionBuilder.vue] Sending MissionBuilder command:', plan);
     sendCommand(
         commandBaseUrl.value,
         cs.id,
-        command,
+        plan,
         `${csAuth.value.username}:${csAuth.value.password}`
     );
 }
@@ -301,7 +295,7 @@ function generateMissionControlPlan() {
       0,
       0,
       0,
-      null,
+      0,
       takeoffLocation.lat,
       takeoffLocation.lon,
       takeoffLocation.alt,
@@ -322,7 +316,7 @@ function generateMissionControlPlan() {
         0,
         0,
         0,
-        null,
+        0,
         wp.lat,
         wp.lon,
         wp.alt,
@@ -343,7 +337,7 @@ function generateMissionControlPlan() {
       0,
       0,
       0,
-      null,
+      0,
       homeLocation.value?.lat ?? waypoints.value[0].lat,
       homeLocation.value?.lon ?? waypoints.value[0].lon,
       0
@@ -352,29 +346,56 @@ function generateMissionControlPlan() {
   });
 
   return {
-    fileType: "Plan",
-    geoFence: {
-      circles: [],
-      polygons: [],
-      version: 2
-    },
-    groundStation: "QGroundControl",
-    mission: {
-      cruiseSpeed: cruiseSpeed.value,
-      firmwareType: 3,
-      globalPlanAltitudeMode: 0,
-      hoverSpeed: hoverSpeed.value,
-      items: items,
-      plannedHomePosition: plannedHomePosition,
-      vehicleType: 2,
-      version: 2
-    },
-    rallyPoints: {
-      points: [],
-      version: 2
-    },
-    version: 1
-  };
+    parameters: {
+      fileType: "Plan",
+      groundStation: "QGroundControl",
+      // geoFence: {
+      //   circles: [],
+      //   polygons: [],
+      //   version: 2
+      // },
+      mission: {
+        cruiseSpeed: cruiseSpeed.value,
+        firmwareType: 3,
+        globalPlanAltitudeMode: 0,
+        hoverSpeed: hoverSpeed.value,
+        itemsCount: items.length,
+        items: items,
+        plannedHomePosition: plannedHomePosition,
+        vehicleType: 2,
+        version: 2
+      },
+      // rallyPoints: {
+      //   points: [],
+      //   version: 2
+      // },
+      version: 1
+    }
+  }
+  // return {
+  //   fileType: "Plan",
+  //   geoFence: {
+  //     circles: [],
+  //     polygons: [],
+  //     version: 2
+  //   },
+  //   groundStation: "QGroundControl",
+  //   mission: {
+  //     cruiseSpeed: cruiseSpeed.value,
+  //     firmwareType: 3,
+  //     globalPlanAltitudeMode: 0,
+  //     hoverSpeed: hoverSpeed.value,
+  //     items: items,
+  //     plannedHomePosition: plannedHomePosition,
+  //     vehicleType: 2,
+  //     version: 2
+  //   },
+  //   rallyPoints: {
+  //     points: [],
+  //     version: 2
+  //   },
+  //   version: 1
+  // };
 
 }
 
