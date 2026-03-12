@@ -40,6 +40,14 @@ const featureVisualizations = computed(() => {
   return visualizationStore.getVisualizationsByType('pointmarker-feature');
 });
 
+
+function addFOI(layer: PointMarkerLayer) {
+  mapItemLayers.value.set(layer.id, layer)
+  mapView.value.addLayer(layer)
+  console.log('[MapView] Creating FOI LAYER:', layer)
+}
+defineExpose({addFOI})
+
 /**
  * Toggle map type
  */
@@ -409,6 +417,75 @@ function createVisualizations(addedVizIds: string[]) {
       mapItemLayers.value.set(viz.id, pmLayer)
       mapView.value.addLayer(pmLayer)
       console.log('[MapView] Creating GeoPTZ PointMarkerLayer:', pmLayer)
+    }
+    else if (viz.type === 'pointmarker-feature') {
+      console.log('[MapView] Creating FOI')
+
+      // x, y, z of FOI
+      const location = dsArray[0].properties
+
+      // Leaflet
+      if (mapLayerType.value === 'leaflet') {
+        
+      }
+      // Cesium
+      else if (mapLayerType.value === 'cesium') {
+        mapView.value.viewer.camera.flyTo({
+          destination: Cesium.Cartesian3.fromDegrees(location.x, location.y - 0.001, location.z + 100), // Offset to see the marker itself
+          orientation: {
+            pitch: Cesium.Math.toRadians(-35)
+          }
+        })
+
+        const markerProps = {
+          location: location,
+          label: viz.name,
+          labelOffset: [-16, -32],
+          icon: '/icons/map/map-marker.svg',
+          iconSize: [32, 32],
+          id: viz.id,
+          markerId: viz.id + '-feature' + randomUUID(),
+        };
+        let markerEnt = mapView.value.addMarker(markerProps, undefined);
+        mapView.value.addMarkerToLayer(markerEnt, markerProps);
+      }
+
+
+
+
+      for (const dsProps of dsArray) {
+        const dsInstance = createDatasource(dsProps);
+        dsInstance.connect();
+        dsInstances.push(dsInstance);
+        listDatasourceInstances.value.push(dsInstance);
+      }
+
+      const pmLayer = new PointMarkerLayer({
+				name: viz.name,
+        label: viz.id,
+        id: viz.id,
+        icon: '/icons/map/map-marker.svg',
+        iconSize: [32, 32],
+        iconAnchor: [16, 16],
+        labelOffset: [-16, -32],
+        // dataSourceIds: dsInstances.map(ds => ds.id),
+        dataSourceIds: [],
+        getLocation: {
+          // dataSourceIds: [dsInstances.map(ds => ds.id)],
+          dataSourceIds: [],
+          handler: (rec: any) => {
+            return dsArray[0].properties
+          },
+        },
+        // location: {x: 0, y: 0, z: 0}
+			})
+
+      // mapView.value.addMarker(viz.id, pmLayer)
+
+      mapItemLayers.value.set(viz.id, pmLayer)
+      mapView.value.addLayer(pmLayer)
+      // mapView.value.addMarker(pmLayer)
+      console.log('[MapView] Creating FOI PointMarkerLayer:', pmLayer)
     }
   }
 }

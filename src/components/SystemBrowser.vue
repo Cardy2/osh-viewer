@@ -7,9 +7,14 @@ import { useUIStore } from '@/stores/uistore'
 import { useVisualizationStore } from '@/stores/visualizationstore.js'
 import { OSHControlStream, OSHDatastream, OSHNode, OSHSystem, OSHVisualization } from '@/lib/OSHConnectDataStructs.js'
 import { randomUUID } from 'osh-js/source/core/utils/Utils.js'
+//@ts-ignore
+import { Mode } from 'osh-js/source/core/datasource/Mode';
 import { Geometry } from '@/lib/OSHConnectDefinitions'
 import DeleteNodeDialog from './menus/DeleteNodeDialog.vue'
 import NodeConfigForm from './menus/NodeConfigForm.vue'
+import { ISweApiDataSourceProperties } from '@/lib/VisualizationHelpers'
+import { createDatasource } from './menus/visualization-wizard/shared/helpers'
+import PointMarkerLayer from 'osh-js/source/core/ui/layer/PointMarkerLayer';
 
 const oshConnect = useOSHConnectStore().getInstance();
 const nodeStore = useNodeStore()
@@ -100,23 +105,58 @@ const addAllSamplingFeaturePMs = () => {
 	systems.forEach((system) => {
 		system.samplingFeatures.forEach((feature) => {
 			console.log('[SystemBrowser] Adding feature marker for:', feature);
-			const geom = new Geometry(
-				feature.properties.id,
-				feature.properties.geometry.type,
-				feature.properties.geometry.coordinates,
-				feature.properties,
-				feature.properties.bbox
-			);
+			// const geom = new Geometry(
+			// 	feature.properties.id,
+			// 	feature.properties.geometry.type,
+			// 	feature.properties.geometry.coordinates,
+			// 	feature.properties,
+			// 	feature.properties.bbox
+			// );
+			// let newViz = new OSHVisualization(
+			// 	'visualization-' + randomUUID(),
+			// 	`${feature.properties.properties.name}`,
+			// 	'pointmarker-feature',
+			// 	'map',	
+			// 	null,
+			// );
+
+			// visualizationStore.addVisualization(newViz);
+
+			// TODO: Prevent duplicates based on ID?
+
+			const dsProps: ISweApiDataSourceProperties = {
+				endpointUrl: feature.networkProperties.endpointUrl,
+				resource: `/datastreams/025epkt8s84g/observations`,
+				// resource: `/systems/${system.id}/datastreams`,
+				// resource: `/samplingFeatures/${feature.properties.id}`,
+				tls: feature.tls,
+				protocol: 'ws',
+				startTime: 'now',
+				endTime: '2125-08-01T00:00:00Z',
+				mode: Mode.REAL_TIME,
+				responseFormat: 'application/swe+json',
+				id: 'visualization-' + randomUUID(),
+				properties: {
+					x: feature.properties.geometry?.coordinates[0],
+					y: feature.properties.geometry?.coordinates[1],
+					z: feature.properties.geometry?.coordinates[2],
+				},
+				connectorOpts: {
+					username: feature.networkProperties.connectorOpts.username ?? '',
+					password: feature.networkProperties.connectorOpts.password ?? '',
+				}
+			};
+
 			let newViz = new OSHVisualization(
-				'featuremarker-' + randomUUID(),
+				'visualization-' + feature.properties.id,
 				`${feature.properties.properties.name}`,
 				'pointmarker-feature',
-				'map',	
+				'map',
 				null,
 			);
-			newViz.geometry = geom;
-
+			newViz.setVisualizationComponents({dataSource: [dsProps], dataLayer: null, dataView: null})
 			visualizationStore.addVisualization(newViz);
+
 		});
 	});
 };
