@@ -8,6 +8,7 @@ const emit = defineEmits(['update:videoFormat']);
 const videoFormatOptions = [
   { title: 'MJPEG', value: 'MJPEG' },
   { title: 'H.264', value: 'H264' },
+  { title: 'H.265', value: 'H265' },
 ]
 
 const videoFormat = ref<string>('MJPEG');

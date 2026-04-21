@@ -54,6 +54,20 @@ export default function build() {
  * @param visOptions
  * @constructor
  */
+// Normalize the UI "Video Format" dropdown value to the lowercase codec string
+// understood by osh-js' VideoView / WebCodecView. Returns undefined when the
+// user hasn't picked anything (let the SWE schema decide).
+function mapVideoFormatToCodec(videoFormat?: string): string | undefined {
+    if (!videoFormat) return undefined;
+    const v = String(videoFormat).toLowerCase();
+    if (v === 'mjpeg' || v === 'jpeg') return 'jpeg';
+    if (v === 'h264' || v === 'h.264' || v === 'avc') return 'h264';
+    if (v === 'h265' || v === 'h.265' || v === 'hevc') return 'h265';
+    if (v === 'vp8') return 'vp8';
+    if (v === 'vp9') return 'vp9';
+    return undefined;
+}
+
 export function CreateVideoViewProps(datastreams: { [key: string]: any }, controlstreams: { [key: string]: any }, visOptions: any) {
 	const datastreamStore = useDataStreamStore();
 
@@ -68,6 +82,8 @@ export function CreateVideoViewProps(datastreams: { [key: string]: any }, contro
             return;
         },
     };
+    const codecOverride = mapVideoFormatToCodec(visOptions?.videoFormat);
+
     let videoView: IVideoViewProperties = {
         container: `video-container-${randomUUID()}`,
         css: 'video-view',
@@ -77,6 +93,7 @@ export function CreateVideoViewProps(datastreams: { [key: string]: any }, contro
         useWebCodecApi: true,
         showTime: visOptions?.time,
         showStats: visOptions?.stats,
+        ...(codecOverride ? { codec: codecOverride } : {}),
     }
 
 

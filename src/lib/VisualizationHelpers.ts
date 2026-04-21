@@ -94,6 +94,10 @@ export interface IVideoViewProperties extends DataViewProperties {
 	useWebCodecApi: boolean;
 	width: number;
 	height: number;
+	// Optional override that forces a specific decoder regardless of what the
+	// server's SWE BinaryEncoding reports via `frameData.compression`.
+	// Accepted values: 'jpeg', 'h264', 'h265', 'vp8', 'vp9'.
+	codec?: string;
 }
 
 /* POINT MARKER */

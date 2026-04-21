@@ -85,6 +85,10 @@ function initializeVideo() {
       getFrameData = {
         dataSourceIds: [dsInstance.id],
         handler: (rec: any) => {
+          if (!(window as any).__vidRecLogged) {
+            (window as any).__vidRecLogged = true;
+            console.log('[Video.vue] first raw record keys', Object.keys(rec || {}), rec);
+          }
           return rec[rawDs.properties.video.property];
         },
       };
